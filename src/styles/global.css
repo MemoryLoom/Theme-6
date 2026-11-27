@@ -1,0 +1,151 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-teak: #140c08;
+  --color-teak-2: #1f140e;
+  --color-laterite: #a8442a;
+  --color-sindoor: #8e2a1c;
+  --color-brass: #c9a05a;
+  --color-brass-soft: #e3c78f;
+  --color-kasavu: #f6efe2;
+  --color-ivory: #fbf7ef;
+  --color-ink: #2a1d15;
+  --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-body: 'Jost', system-ui, sans-serif;
+  --font-mal: 'Noto Serif Malayalam', serif;
+  --breakpoint-dk: 900px;
+}
+
+html {
+  background: var(--color-teak);
+  -webkit-text-size-adjust: 100%;
+}
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--color-kasavu);
+  background: var(--color-teak);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+body.locked { overflow: hidden; height: 100svh; }
+
+/* text legibility over photographs */
+.photo-text { text-shadow: 0 2px 30px rgba(10,6,4,.55), 0 1px 3px rgba(10,6,4,.35); }
+
+::selection { background: var(--color-brass); color: var(--color-teak); }
+
+img { display: block; max-width: 100%; }
+
+/* Film grain overlay — subtle, static texture for a photographic feel */
+.grain::after {
+  content: '';
+  position: fixed;
+  inset: -50%;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@layer components {
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+
+/* Split-text helpers */
+.split-line { display: block; overflow: hidden; padding-bottom: 0.08em; }
+.split-word { display: inline-block; will-change: transform; }
+
+/* Photograph frame used across scenes */
+.photo-cover { width: 100%; height: 100%; object-fit: cover; }
+
+/* Cinematic vignette + grade */
+.vignette {
+  background:
+    radial-gradient(ellipse at center, transparent 40%, rgba(10, 6, 4, 0.55) 100%),
+    linear-gradient(to bottom, rgba(10, 6, 4, 0.35), transparent 30%, transparent 60%, rgba(10, 6, 4, 0.75));
+}
+
+/* Kasavu border — the gold band of a Kerala saree */
+.kasavu-border {
+  position: relative;
+}
+.kasavu-border::before,
+.kasavu-border::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background:
+    linear-gradient(to bottom, transparent 0 2px, var(--color-brass) 2px 3px, transparent 3px 5px, var(--color-brass) 5px 11px, transparent 11px 12px, var(--color-brass) 12px 13px, transparent 13px);
+}
+.kasavu-border::before { top: 18px; }
+.kasavu-border::after { bottom: 18px; transform: scaleY(-1); }
+
+.btn-ghost {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2.1rem;
+  border: 1px solid rgba(227, 199, 143, 0.55);
+  color: var(--color-kasavu);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.5s ease, border-color 0.5s ease;
+}
+.btn-ghost::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-brass-soft);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.6s cubic-bezier(0.7, 0, 0.2, 1);
+  z-index: -1;
+}
+.btn-ghost:hover::before, .btn-ghost:focus-visible::before { transform: scaleY(1); }
+.btn-ghost:hover, .btn-ghost:focus-visible { color: var(--color-teak); border-color: var(--color-brass-soft); }
+
+input, textarea, select { font: inherit; }
+.field {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(42, 29, 21, 0.25);
+  padding: 0.85rem 0;
+  color: var(--color-ink);
+  font-size: 1.05rem;
+  outline: none;
+  transition: border-color 0.3s;
+  border-radius: 0;
+}
+.field:focus { border-color: var(--color-laterite); }
+.field::placeholder { color: rgba(42, 29, 21, 0.4); }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

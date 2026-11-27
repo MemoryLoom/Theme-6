@@ -1,0 +1,87 @@
+import { useRef } from 'react';
+import { MEDIA, gsap } from '../../animations/gsapAnimations';
+import { wedding } from '../../config/weddingData';
+import { useGsapScene } from '../../hooks/useGsapScene';
+import { LampMark } from '../ui/Ornament';
+import { Picture } from '../ui/Picture';
+import { SplitText } from '../ui/SplitText';
+
+/**
+ * Scene 3 — the emotional highlight.
+ * A temple-doorway arch opens onto the brass kalyana mandapam, then the announcement is written across it.
+ */
+export function Announcement() {
+  const root = useRef<HTMLElement>(null);
+
+  useGsapScene(root, (mm, el) => {
+    const lead = el.querySelectorAll('[data-lead] .split-word');
+    const names = el.querySelectorAll('[data-names] .split-word');
+
+    const build = (arch: string, archOpen: string) => {
+      gsap.set(lead, { yPercent: 115 });
+      gsap.set(names, { yPercent: 115 });
+      gsap.set('[data-married]', { autoAlpha: 0, letterSpacing: '1.4em' });
+      gsap.set('[data-date], [data-mal], [data-lamp]', { autoAlpha: 0, y: 16 });
+
+      const tl = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: { trigger: el, start: 'top top', end: '+=300%', pin: true, scrub: 1, anticipatePin: 1 },
+      });
+      tl.fromTo('[data-arch]', { clipPath: arch }, { clipPath: archOpen, duration: 0.4, ease: 'power2.inOut' }, 0.05)
+        .fromTo('[data-arch] img', { scale: 1.35 }, { scale: 1.02, duration: 0.5, ease: 'power2.out' }, 0.05)
+        .to('[data-chapter]', { autoAlpha: 0, y: -30, duration: 0.12 }, 0.05)
+        .fromTo('[data-shade]', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2 }, 0.32)
+        .to('[data-lamp]', { autoAlpha: 1, y: 0, duration: 0.08 }, 0.4)
+        .to(lead, { yPercent: 0, stagger: 0.012, duration: 0.12, ease: 'power3.out' }, 0.42)
+        .to('[data-mal]', { autoAlpha: 1, y: 0, duration: 0.08 }, 0.5)
+        .to(names, { yPercent: 0, stagger: 0.03, duration: 0.14, ease: 'power3.out' }, 0.55)
+        .to('[data-married]', { autoAlpha: 1, letterSpacing: '0.55em', duration: 0.18, ease: 'power2.out' }, 0.68)
+        .to('[data-date]', { autoAlpha: 1, y: 0, duration: 0.08 }, 0.8)
+        .to({}, { duration: 0.15 });
+    };
+
+    mm.add(MEDIA.desktop, () =>
+      build('inset(20% 37% 14% 37% round 400px 400px 0px 0px)', 'inset(0% 0% 0% 0% round 0px 0px 0px 0px)'),
+    );
+    mm.add(MEDIA.mobile, () =>
+      build('inset(22% 16% 16% 16% round 300px 300px 0px 0px)', 'inset(0% 0% 0% 0% round 0px 0px 0px 0px)'),
+    );
+    mm.add(MEDIA.reduced, () => gsap.set('[data-chapter]', { autoAlpha: 0 }));
+  });
+
+  return (
+    <section ref={root} id="announcement" className="relative h-[100svh] overflow-hidden bg-teak" aria-label="Wedding announcement">
+      <div data-chapter className="absolute inset-x-0 top-[8svh] z-10 text-center">
+        <p className="eyebrow text-brass">Chapter III · The Celebration</p>
+      </div>
+
+      <div data-arch className="absolute inset-0 overflow-hidden">
+        <Picture
+          photo={wedding.photos.announcement}
+          alt="The brass-pillared kalyana mandapam with a nilavilakku lit at its centre"
+          position="50% 68%"
+          className="photo-cover will-change-transform"
+          style={{ filter: 'saturate(0.9) contrast(1.05)' }}
+        />
+        <div data-shade className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(20,12,8,.55),rgba(20,12,8,.85))]" />
+      </div>
+
+      <div className="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center text-ivory">
+        <div data-lamp className="mb-6 text-brass-soft">
+          <LampMark size={22} />
+        </div>
+        <SplitText as="p" data-lead text="Two Souls, One Beautiful Journey" className="display text-[clamp(1.5rem,3vw,2.6rem)] italic text-brass-soft" />
+        <p data-mal lang="ml" className="mt-4 font-mal text-sm tracking-[0.2em] text-kasavu/70">ശുഭ വിവാഹം</p>
+        <h2 data-names className="display mt-8 text-[clamp(3.6rem,12vw,11rem)]">
+          <SplitText text={`${wedding.bride.name}|&|${wedding.groom.name}`} lineClassName="dk:inline-block dk:px-[0.1em]" />
+        </h2>
+        <p data-married className="mt-10 font-body text-[0.72rem] uppercase text-kasavu md:text-sm" style={{ letterSpacing: '0.55em' }}>
+          We are getting married
+        </p>
+        <p data-date className="display mt-8 text-2xl tracking-[0.18em] text-brass-soft md:text-3xl">
+          {wedding.dateShort}
+        </p>
+      </div>
+    </section>
+  );
+}

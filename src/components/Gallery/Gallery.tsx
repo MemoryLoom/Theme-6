@@ -1,0 +1,135 @@
+import { AnimatePresence, motion } from 'framer-motion';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { gsap } from '../../animations/gsapAnimations';
+import { wedding } from '../../config/weddingData';
+import { useGsapScene } from '../../hooks/useGsapScene';
+import { useLenis } from '../../hooks/useLenis';
+import { PhotoPlaceholder, Picture } from '../ui/Picture';
+import { SplitText } from '../ui/SplitText';
+import { revealOnScroll } from '../../animations/gsapAnimations';
+
+const ITEMS = wedding.gallery;
+const VIEWABLE = ITEMS.map((it, i) => (it.img ? i : -1)).filter((i) => i >= 0);
+
+/** Masonry gallery with hover zoom, scroll reveals and a full-screen viewer (keyboard + swipe). */
+export function Gallery() {
+  const root = useRef<HTMLElement>(null);
+  const lenis = useLenis();
+  const [open, setOpen] = useState<number | null>(null); // index into VIEWABLE
+
+  useGsapScene(root, (_mm, el) => {
+    revealOnScroll(el, el.querySelectorAll('[data-head] .split-word'), 'words', 'top 75%');
+    gsap.utils.toArray<HTMLElement>('[data-tile]', el).forEach((tile) => {
+      gsap.fromTo(tile, { autoAlpha: 0, y: 60, clipPath: 'inset(8% 0% 0% 0%)' }, {
+        autoAlpha: 1, y: 0, clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.out',
+        scrollTrigger: { trigger: tile, start: 'top 92%', once: true },
+      });
+    });
+  });
+
+  const go = useCallback((dir: 1 | -1) => setOpen((o) => (o === null ? o : (o + dir + VIEWABLE.length) % VIEWABLE.length)), []);
+
+  useEffect(() => {
+    if (open === null) return;
+    lenis?.stop();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(null);
+      if (e.key === 'ArrowRight') go(1);
+      if (e.key === 'ArrowLeft') go(-1);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      lenis?.start();
+    };
+  }, [open, go, lenis]);
+
+  const current = open !== null ? ITEMS[VIEWABLE[open]] : null;
+
+  return (
+    <section ref={root} id="gallery" className="relative bg-ivory px-4 py-28 text-ink dk:px-[6vw] dk:py-40" aria-label="Gallery">
+      <header className="mx-auto mb-16 max-w-2xl text-center dk:mb-24">
+        <p className="eyebrow text-laterite">Chapter VI · Moments</p>
+        <SplitText as="h2" data-head text="A gallery of|light & memory" className="display mt-6 text-[clamp(2.6rem,6vw,5.4rem)]" />
+      </header>
+
+      <div className="columns-2 gap-3 dk:columns-3 dk:gap-6">
+        {ITEMS.map((item, i) => {
+          const viewIndex = VIEWABLE.indexOf(i);
+          return (
+            <figure key={i} data-tile className="group relative mb-3 break-inside-avoid overflow-hidden dk:mb-6">
+              {item.img ? (
+                <button className="block w-full cursor-zoom-in overflow-hidden" onClick={() => setOpen(viewIndex)} aria-label={`Open ${item.label}`}>
+                  <Picture
+                    photo={item.img}
+                    alt={item.label}
+                    sizes="(min-width: 900px) 30vw, 50vw"
+                    className="w-full transition-transform duration-[1400ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.06]"
+                  />
+                </button>
+              ) : (
+                <PhotoPlaceholder label={item.label} className="aspect-[3/4] w-full" />
+              )}
+              <figcaption className="pointer-events-none flex items-baseline justify-between pt-3 pb-1 text-[0.75rem] text-ink/60">
+                <span className="font-display text-base italic text-ink/80">{item.label}</span>
+                <span className="eyebrow text-[0.55rem]">{item.kind}</span>
+              </figcaption>
+            </figure>
+          );
+        })}
+      </div>
+
+      <AnimatePresence>
+        {current?.img && (
+          <motion.div
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-teak/95 backdrop-blur-sm"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.5 }}
+            onClick={() => setOpen(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={current.label}
+          >
+            <AnimatePresence mode="wait">
+              <motion.figure
+                key={open}
+                className="relative flex max-h-[86svh] max-w-[92vw] flex-col items-center"
+                initial={{ opacity: 0, scale: 0.96, y: 20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.98 }}
+                transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                drag="x"
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.3}
+                onDragEnd={(_, info) => {
+                  if (info.offset.x < -60) go(1);
+                  else if (info.offset.x > 60) go(-1);
+                }}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <Picture photo={current.img} alt={current.label} priority className="max-h-[78svh] w-auto object-contain" />
+                <figcaption className="mt-4 font-display text-lg italic text-kasavu/80">{current.label}</figcaption>
+              </motion.figure>
+            </AnimatePresence>
+
+            <button className="absolute right-4 top-4 flex h-12 w-12 items-center justify-center text-kasavu/80 hover:text-ivory" onClick={() => setOpen(null)} aria-label="Close viewer">
+              <X strokeWidth={1.25} />
+            </button>
+            <button className="absolute left-2 top-1/2 hidden h-14 w-14 -translate-y-1/2 items-center justify-center text-kasavu/70 hover:text-ivory sm:flex" onClick={(e) => { e.stopPropagation(); go(-1); }} aria-label="Previous photograph">
+              <ChevronLeft strokeWidth={1} size={32} />
+            </button>
+            <button className="absolute right-2 top-1/2 hidden h-14 w-14 -translate-y-1/2 items-center justify-center text-kasavu/70 hover:text-ivory sm:flex" onClick={(e) => { e.stopPropagation(); go(1); }} aria-label="Next photograph">
+              <ChevronRight strokeWidth={1} size={32} />
+            </button>
+            <p className="eyebrow absolute bottom-5 text-[0.6rem] text-kasavu/50">
+              {(open ?? 0) + 1} / {VIEWABLE.length}
+            </p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
+  );
+}
