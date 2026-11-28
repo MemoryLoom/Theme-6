@@ -7,7 +7,6 @@ import { TempleIntro } from './components/CinematicSection/TempleIntro';
 import { CoupleSection } from './components/CoupleSection/CoupleSection';
 import { Finale } from './components/Footer/Finale';
 import { Gallery } from './components/Gallery/Gallery';
-import { ArchitectureStory } from './components/ImageReveal/ArchitectureStory';
 import { RitualStory } from './components/ImageReveal/RitualStory';
 import { IntroScreen } from './components/IntroScreen/IntroScreen';
 import { InvitationCard } from './components/InvitationCard/InvitationCard';
@@ -95,7 +94,6 @@ export default function App() {
       <Navigation visible={entered} />
       <main>
         <TempleIntro />
-        <ArchitectureStory />
         <RitualStory />
         <Announcement />
         <CoupleSection />

@@ -1,14 +1,18 @@
 import { useRef } from 'react';
-import { gsap } from '../../animations/gsapAnimations';
+import { gsap, parallax } from '../../animations/gsapAnimations';
 import { wedding } from '../../config/weddingData';
 import { useGsapScene } from '../../hooks/useGsapScene';
 import { LampMark } from '../ui/Ornament';
+import { Picture } from '../ui/Picture';
 
-/** Traditional Kerala invitation — kasavu-bordered card that unfolds as it enters view. */
+/** Traditional Kerala invitation — kasavu-bordered card that unfolds over a subtle temple facade backdrop. */
 export function InvitationCard() {
   const root = useRef<HTMLElement>(null);
 
-  useGsapScene(root, (_mm, el) => {
+  useGsapScene(root, (mm, el) => {
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      parallax(el.querySelector('[data-bg]')!, el, 14);
+    });
     const card = el.querySelector('[data-card]')!;
     gsap
       .timeline({ scrollTrigger: { trigger: card, start: 'top 75%', once: true } })
@@ -20,10 +24,23 @@ export function InvitationCard() {
   const g = wedding.groom;
 
   return (
-    <section ref={root} id="invitation" className="relative bg-ivory px-4 pb-28 pt-8 dk:pb-40" aria-label="Wedding invitation">
+    <section ref={root} id="invitation" className="relative overflow-hidden bg-ivory px-4 py-20 dk:py-32" aria-label="Wedding invitation">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div data-bg className="absolute inset-[-10%_0]">
+          <Picture
+            photo={wedding.photos.invitation}
+            alt=""
+            sizes="100vw"
+            className="photo-cover opacity-20"
+            style={{ filter: 'grayscale(.35) sepia(.28) contrast(1.05)' }}
+          />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-b from-ivory via-ivory/70 to-ivory" />
+      </div>
+
       <div
         data-card
-        className="kasavu-border relative mx-auto max-w-3xl bg-kasavu px-6 py-20 text-center text-ink shadow-[0_40px_80px_-40px_rgba(42,29,21,.45)] sm:px-14 dk:py-24"
+        className="kasavu-border relative z-10 mx-auto max-w-3xl bg-kasavu px-6 py-20 text-center text-ink shadow-[0_40px_80px_-40px_rgba(42,29,21,.45)] sm:px-14 dk:py-24"
         style={{
           backgroundImage:
             'radial-gradient(circle at 50% 0%, rgba(201,160,90,.14), transparent 55%), radial-gradient(circle at 50% 100%, rgba(168,68,42,.06), transparent 50%)',

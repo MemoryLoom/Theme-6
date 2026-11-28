@@ -47,7 +47,7 @@ export function WeddingDetails() {
 
       <div className="relative mx-auto max-w-6xl px-6 py-28 dk:py-40">
         <header className="text-center">
-          <p className="eyebrow text-brass">Chapter V · The Day</p>
+          <p className="eyebrow text-brass">Chapter IV · The Day</p>
           <SplitText as="h2" data-head text="Counting the moments" className="display mt-6 text-[clamp(2.6rem,6vw,5.4rem)] text-ivory" />
         </header>
 

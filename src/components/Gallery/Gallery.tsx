@@ -50,7 +50,7 @@ export function Gallery() {
   return (
     <section ref={root} id="gallery" className="relative bg-ivory px-4 py-28 text-ink dk:px-[6vw] dk:py-40" aria-label="Gallery">
       <header className="mx-auto mb-16 max-w-2xl text-center dk:mb-24">
-        <p className="eyebrow text-laterite">Chapter VI · Moments</p>
+        <p className="eyebrow text-laterite">Chapter V · Moments</p>
         <SplitText as="h2" data-head text="A gallery of|light & memory" className="display mt-6 text-[clamp(2.6rem,6vw,5.4rem)]" />
       </header>
 

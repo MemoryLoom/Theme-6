@@ -52,7 +52,7 @@ export function Announcement() {
   return (
     <section ref={root} id="announcement" className="relative h-[100svh] overflow-hidden bg-teak" aria-label="Wedding announcement">
       <div data-chapter className="absolute inset-x-0 top-[8svh] z-10 text-center">
-        <p className="eyebrow text-brass">Chapter III · The Celebration</p>
+        <p className="eyebrow text-brass">Chapter II · The Celebration</p>
       </div>
 
       <div data-arch className="absolute inset-0 overflow-hidden">

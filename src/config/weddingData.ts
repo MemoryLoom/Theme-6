@@ -99,13 +99,10 @@ export const wedding = {
     intro: photo('hero-sunset'),
     gate: photo('gopuram-gate'),
     approach: photo('temple-approach'),
-    architecture: [
-      { img: photo('facade-detail'), title: 'Carved in Devotion', caption: 'Granite pillars and murals that have watched centuries of vows.' },
-      { img: photo('deepastambham'), title: 'The Lamp Tower', caption: 'The deepastambham — a thousand wicks lit for every blessing.' },
-      { img: photo('courtyard-rain'), title: 'Monsoon Stillness', caption: 'Rain on laterite, the courtyard holding its breath.' },
-    ],
     announcement: photo('mandapam'),
+    invitation: photo('facade-detail'),
     details: photo('courtyard-rain'),
+    rsvp: photo('deepastambham'),
     finale: photo('hero-sunset'),
   },
 

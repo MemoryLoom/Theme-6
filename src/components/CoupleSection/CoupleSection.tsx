@@ -62,7 +62,7 @@ export function CoupleSection() {
   return (
     <section ref={root} id="couple" className="relative overflow-hidden bg-ivory px-6 py-28 text-ink dk:px-[7vw] dk:py-40" aria-label="The couple">
       <header className="mx-auto mb-20 max-w-2xl text-center dk:mb-28">
-        <p data-head-sub className="eyebrow text-laterite">Chapter IV · Two Families</p>
+        <p data-head-sub className="eyebrow text-laterite">Chapter III · Two Families</p>
         <SplitText as="h2" data-head text="The Bride|& The Groom" className="display mt-6 text-[clamp(2.8rem,6vw,5.8rem)]" />
         <Divider className="mt-8 text-brass" />
       </header>

@@ -1,10 +1,11 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, Loader2, MessageCircle } from 'lucide-react';
 import { useRef, useState, type FormEvent } from 'react';
-import { revealOnScroll } from '../../animations/gsapAnimations';
+import { parallax, revealOnScroll } from '../../animations/gsapAnimations';
 import { wedding } from '../../config/weddingData';
 import { useGsapScene } from '../../hooks/useGsapScene';
 import { LampMark } from '../ui/Ornament';
+import { Picture } from '../ui/Picture';
 import { SplitText } from '../ui/SplitText';
 
 type Attending = 'yes' | 'no';
@@ -50,7 +51,10 @@ export function RSVP() {
   const [answer, setAnswer] = useState<Attending>('yes');
   const [error, setError] = useState('');
 
-  useGsapScene(root, (_mm, el) => {
+  useGsapScene(root, (mm, el) => {
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      parallax(el.querySelector('[data-bg]')!, el, 16);
+    });
     revealOnScroll(el, el.querySelectorAll('[data-head] .split-word'), 'words', 'top 75%');
     revealOnScroll(el.querySelector('[data-form]')!, '[data-form] > *', 'fade', 'top 80%');
   });
@@ -82,16 +86,32 @@ export function RSVP() {
       ref={root}
       id="rsvp"
       className="relative overflow-hidden bg-sindoor px-4 py-28 dk:py-40"
-      style={{ backgroundImage: 'radial-gradient(ellipse at 50% 0%, rgba(227,199,143,.18), transparent 60%), radial-gradient(ellipse at 50% 120%, rgba(20,12,8,.6), transparent 60%)' }}
       aria-label="RSVP"
     >
-      <header className="mx-auto max-w-2xl text-center text-ivory">
-        <p className="eyebrow text-brass-soft">Chapter VII · RSVP</p>
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div data-bg className="absolute inset-[-10%_0]">
+          <Picture
+            photo={wedding.photos.rsvp}
+            alt=""
+            sizes="100vw"
+            className="photo-cover opacity-30"
+            style={{ filter: 'sepia(.35) saturate(.85) contrast(1.08)' }}
+          />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-b from-sindoor via-sindoor/75 to-sindoor" />
+        <div
+          className="absolute inset-0"
+          style={{ backgroundImage: 'radial-gradient(ellipse at 50% 0%, rgba(227,199,143,.18), transparent 60%), radial-gradient(ellipse at 50% 120%, rgba(20,12,8,.65), transparent 60%)' }}
+        />
+      </div>
+
+      <header className="relative z-10 mx-auto max-w-2xl text-center text-ivory">
+        <p className="eyebrow text-brass-soft">Chapter VI · RSVP</p>
         <SplitText as="h2" data-head text="Will you join us?" className="display mt-6 text-[clamp(2.8rem,6vw,5.4rem)]" />
         <p className="mt-5 font-display text-lg italic text-kasavu/75">{wedding.rsvp.deadline}</p>
       </header>
 
-      <div className="kasavu-border relative mx-auto mt-14 max-w-xl bg-kasavu px-6 py-16 text-ink sm:px-12">
+      <div className="kasavu-border relative z-10 mx-auto mt-14 max-w-xl bg-kasavu px-6 py-16 text-ink shadow-[0_40px_80px_-30px_rgba(20,12,8,.55)] sm:px-12">
         <AnimatePresence mode="wait">
           {status !== 'done' ? (
             <motion.form
