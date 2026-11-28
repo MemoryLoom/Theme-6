@@ -44,9 +44,9 @@ export function Finale() {
         <Picture
           photo={wedding.photos.finale}
           alt="Guruvayur temple glowing at dusk"
-          position="50% 18%"
+          position="50% 42%"
           className="photo-cover will-change-transform"
-          style={{ filter: 'saturate(0.95) contrast(1.05)' }}
+          style={{ filter: 'saturate(1.04) contrast(1.05)' }}
         />
         <div className="vignette absolute inset-0" />
         <div className="absolute inset-0 bg-teak/55" />

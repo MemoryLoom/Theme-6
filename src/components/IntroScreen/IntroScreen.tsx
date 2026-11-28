@@ -64,9 +64,9 @@ export function IntroScreen({ onEnter, onExited }: Props) {
         photo={wedding.photos.intro}
         alt="Guruvayur Sri Krishna Temple at sunset, the deepastambham rising above the crowd"
         priority
-        position="50% 22%"
+        position="50% 42%"
         className="photo-cover absolute inset-0 will-change-transform"
-        style={{ filter: 'saturate(0.92) contrast(1.04)' }}
+        style={{ filter: 'saturate(1.04) contrast(1.04)' }}
       />
       <div className="vignette absolute inset-0" />
       <div className="absolute inset-0 bg-gradient-to-t from-teak via-teak/55 to-teak/20" />
