@@ -29,13 +29,13 @@ export function IntroScreen({ onEnter, onExited }: Props) {
           { scale: 1.04, xPercent: 1.5, duration: 18, ease: 'none' },
         );
       }
-      const tl = gsap.timeline({ delay: 0.3 });
-      tl.fromTo('[data-veil]', { autoAlpha: 1 }, { autoAlpha: 0, duration: 2.2, ease: EASE.soft })
-        .fromTo('[data-lamp]', { autoAlpha: 0, y: -10 }, { autoAlpha: 1, y: 0, duration: 1.4 }, 0.9)
-        .add(revealWords(el.querySelectorAll('[data-title] .split-word'), { duration: 1.6 }), 1.1)
-        .fromTo('[data-blessing]', { autoAlpha: 0, letterSpacing: '0.7em' }, { autoAlpha: 1, letterSpacing: '0.42em', duration: 2, ease: EASE.silk }, 1.5)
-        .add(revealWords(el.querySelectorAll('[data-names] .split-word'), { duration: 1.8, stagger: 0.12 }), 1.8)
-        .fromTo('[data-date], [data-cta]', { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 1.2, stagger: 0.2, ease: EASE.silk }, 2.6);
+      const tl = gsap.timeline({ delay: 0.15 });
+      tl.fromTo('[data-veil]', { autoAlpha: 1 }, { autoAlpha: 0, duration: 1.4, ease: EASE.soft })
+        .fromTo('[data-lamp]', { autoAlpha: 0, y: -10 }, { autoAlpha: 1, y: 0, duration: 1 }, 0.45)
+        .add(revealWords(el.querySelectorAll('[data-title] .split-word'), { duration: 1.2 }), 0.6)
+        .fromTo('[data-blessing]', { autoAlpha: 0, letterSpacing: '0.55em' }, { autoAlpha: 1, letterSpacing: '0.35em', duration: 1.3, ease: EASE.silk }, 0.85)
+        .add(revealWords(el.querySelectorAll('[data-names] .split-word'), { duration: 1.3, stagger: 0.08 }), 1.05)
+        .fromTo('[data-date], [data-cta]', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.14, ease: EASE.silk }, 1.55);
       if (reduce) tl.progress(1);
     }, el);
     return () => ctx.revert();
@@ -49,12 +49,12 @@ export function IntroScreen({ onEnter, onExited }: Props) {
     kenBurns.current?.pause();
     gsap
       .timeline({ onComplete: onExited })
-      .to(el.querySelectorAll('[data-cta], [data-date]'), { autoAlpha: 0, y: 14, duration: 0.6, ease: 'power2.in', stagger: 0.05 })
-      .to(el.querySelectorAll('.split-word'), { yPercent: -110, duration: 0.9, ease: 'power3.in', stagger: 0.025 }, 0.1)
-      .to(el.querySelectorAll('[data-blessing], [data-lamp]'), { autoAlpha: 0, duration: 0.6 }, 0.1)
-      .to(img.current, { scale: 1.7, filter: 'brightness(1.6) saturate(1.1)', duration: 2.1, ease: 'power2.in' }, 0.35)
-      .to('[data-flare]', { autoAlpha: 1, duration: 1.2, ease: 'power2.in' }, 1.1)
-      .to(el, { autoAlpha: 0, duration: 1.1, ease: EASE.soft }, 2.2);
+      .to(el.querySelectorAll('[data-cta], [data-date]'), { autoAlpha: 0, y: 12, duration: 0.35, ease: 'power2.in', stagger: 0.04 })
+      .to(el.querySelectorAll('.split-word'), { yPercent: -110, duration: 0.55, ease: 'power3.in', stagger: 0.02 }, 0.06)
+      .to(el.querySelectorAll('[data-blessing], [data-lamp]'), { autoAlpha: 0, duration: 0.35 }, 0.06)
+      .to(img.current, { scale: 1.45, filter: 'brightness(1.45) saturate(1.08)', duration: 1.15, ease: 'power2.in' }, 0.2)
+      .to('[data-flare]', { autoAlpha: 1, duration: 0.7, ease: 'power2.in' }, 0.65)
+      .to(el, { autoAlpha: 0, duration: 0.65, ease: EASE.soft }, 1.15);
   };
 
   return (
@@ -74,25 +74,25 @@ export function IntroScreen({ onEnter, onExited }: Props) {
       <div data-flare className="invisible absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,#fff3d6_0%,#e3c78f_35%,#1f140e_100%)]" />
       <div data-veil className="absolute inset-0 bg-teak" />
 
-      <div className="relative flex h-full flex-col items-center justify-end px-6 pb-[9svh] text-center md:pb-[10svh]">
-        <div data-lamp className="invisible mb-auto mt-[8svh] text-brass-soft/90">
+      <div className="relative flex h-full flex-col items-center justify-end px-5 pb-[max(2.75rem,calc(env(safe-area-inset-bottom)+1.5rem))] pt-[max(1.5rem,env(safe-area-inset-top))] text-center md:px-6 md:pb-[10svh]">
+        <div data-lamp className="invisible mb-auto mt-[5svh] text-brass-soft/90 md:mt-[8svh]">
           <LampMark size={26} />
         </div>
 
         <SplitText as="p" data-title text="An Eternal Beginning" className="display photo-text text-2xl italic text-brass-soft md:text-4xl" />
-        <p data-blessing className="eyebrow invisible mt-4 text-kasavu/80">
+        <p data-blessing className="eyebrow invisible mt-3 text-[0.62rem] text-kasavu/80 md:mt-4 md:text-[0.7rem]">
           With the blessings of our families
         </p>
 
-        <h1 data-names className="display photo-text mt-6 text-[clamp(3.4rem,13vw,10.5rem)] text-ivory md:mt-8">
+        <h1 data-names className="display photo-text mt-5 text-[clamp(3.2rem,13.5vw,10.5rem)] text-ivory md:mt-8">
           <SplitText text={`${wedding.bride.name}|& ${wedding.groom.name}`} lineClassName="dk:inline-block dk:px-[0.12em]" />
         </h1>
 
-        <p data-date className="eyebrow invisible mt-6 text-kasavu/85 md:mt-8">
+        <p data-date className="eyebrow invisible mt-5 text-[0.64rem] text-kasavu/85 md:mt-8 md:text-[0.7rem]">
           {wedding.dateDisplay}
         </p>
 
-        <button data-cta onClick={handleEnter} className="btn-ghost invisible mt-10 md:mt-12">
+        <button data-cta onClick={handleEnter} className="btn-ghost invisible mt-8 w-full max-w-[300px] sm:w-auto sm:max-w-none md:mt-12">
           Enter Wedding Invitation <ArrowRight size={14} strokeWidth={1.25} />
         </button>
       </div>

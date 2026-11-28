@@ -45,20 +45,20 @@ export function WeddingDetails() {
         <div className="absolute inset-0 bg-gradient-to-b from-teak via-teak/70 to-teak" />
       </div>
 
-      <div className="relative mx-auto max-w-6xl px-6 py-28 dk:py-40">
+      <div className="relative mx-auto max-w-6xl px-5 py-20 sm:px-6 dk:py-40">
         <header className="text-center">
           <p className="eyebrow text-brass">Chapter IV · The Day</p>
-          <SplitText as="h2" data-head text="Counting the moments" className="display mt-6 text-[clamp(2.6rem,6vw,5.4rem)] text-ivory" />
+          <SplitText as="h2" data-head text="Counting the moments" className="display mt-5 text-[clamp(2.4rem,6vw,5.4rem)] text-ivory dk:mt-6" />
         </header>
 
-        <div data-count className="mx-auto mt-16 max-w-3xl">
+        <div data-count className="mx-auto mt-12 max-w-3xl dk:mt-16">
           <Countdown dateISO={wedding.dateISO} />
-          <p className="mt-8 text-center text-[0.95rem] font-light text-kasavu/65">
+          <p className="mt-6 text-center text-[0.9rem] font-light text-kasavu/65 sm:text-[0.95rem] dk:mt-8">
             until the muhurtham · {wedding.dateDisplay}, {wedding.muhurtham}
           </p>
         </div>
 
-        <div className="mt-28 grid gap-20 dk:grid-cols-2 dk:gap-24">
+        <div className="mt-16 grid gap-16 dk:mt-28 dk:grid-cols-2 dk:gap-24">
           <div data-venue>
             <p className="eyebrow text-brass">Venue</p>
             <h3 className="display mt-5 text-[clamp(2.2rem,4vw,3.6rem)] text-ivory">{wedding.venue.name}</h3>
@@ -67,11 +67,11 @@ export function WeddingDetails() {
               <MapPin size={18} strokeWidth={1.25} className="mt-1 shrink-0 text-brass" />
               {wedding.venue.address}
             </p>
-            <div className="mt-10 flex flex-wrap gap-4">
-              <a className="btn-ghost" href={wedding.venue.mapsUrl} target="_blank" rel="noreferrer">
+            <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:gap-4">
+              <a className="btn-ghost w-full sm:w-auto" href={wedding.venue.mapsUrl} target="_blank" rel="noreferrer">
                 <Navigation size={14} strokeWidth={1.25} /> Directions
               </a>
-              <a className="btn-ghost" href={calendarUrl()} target="_blank" rel="noreferrer">
+              <a className="btn-ghost w-full sm:w-auto" href={calendarUrl()} target="_blank" rel="noreferrer">
                 <CalendarPlus size={14} strokeWidth={1.25} /> Save the date
               </a>
             </div>

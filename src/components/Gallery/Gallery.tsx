@@ -48,10 +48,10 @@ export function Gallery() {
   const current = open !== null ? ITEMS[VIEWABLE[open]] : null;
 
   return (
-    <section ref={root} id="gallery" className="relative bg-ivory px-4 py-28 text-ink dk:px-[6vw] dk:py-40" aria-label="Gallery">
-      <header className="mx-auto mb-16 max-w-2xl text-center dk:mb-24">
+    <section ref={root} id="gallery" className="relative bg-ivory px-4 py-20 text-ink dk:px-[6vw] dk:py-40" aria-label="Gallery">
+      <header className="mx-auto mb-12 max-w-2xl text-center dk:mb-24">
         <p className="eyebrow text-laterite">Chapter V · Moments</p>
-        <SplitText as="h2" data-head text="A gallery of|light & memory" className="display mt-6 text-[clamp(2.6rem,6vw,5.4rem)]" />
+        <SplitText as="h2" data-head text="A gallery of|light & memory" className="display mt-5 text-[clamp(2.4rem,6vw,5.4rem)] dk:mt-6" />
       </header>
 
       <div className="columns-2 gap-3 dk:columns-3 dk:gap-6">
@@ -115,8 +115,12 @@ export function Gallery() {
               </motion.figure>
             </AnimatePresence>
 
-            <button className="absolute right-4 top-4 flex h-12 w-12 items-center justify-center text-kasavu/80 hover:text-ivory" onClick={() => setOpen(null)} aria-label="Close viewer">
-              <X strokeWidth={1.25} />
+            <button
+              className="absolute right-3 top-[max(1rem,env(safe-area-inset-top))] flex h-12 w-12 items-center justify-center rounded-full bg-teak/50 text-kasavu/90 backdrop-blur-sm hover:text-ivory active:scale-95 sm:right-4"
+              onClick={() => setOpen(null)}
+              aria-label="Close viewer"
+            >
+              <X strokeWidth={1.5} />
             </button>
             <button className="absolute left-2 top-1/2 hidden h-14 w-14 -translate-y-1/2 items-center justify-center text-kasavu/70 hover:text-ivory sm:flex" onClick={(e) => { e.stopPropagation(); go(-1); }} aria-label="Previous photograph">
               <ChevronLeft strokeWidth={1} size={32} />
@@ -124,9 +128,28 @@ export function Gallery() {
             <button className="absolute right-2 top-1/2 hidden h-14 w-14 -translate-y-1/2 items-center justify-center text-kasavu/70 hover:text-ivory sm:flex" onClick={(e) => { e.stopPropagation(); go(1); }} aria-label="Next photograph">
               <ChevronRight strokeWidth={1} size={32} />
             </button>
-            <p className="eyebrow absolute bottom-5 text-[0.6rem] text-kasavu/50">
-              {(open ?? 0) + 1} / {VIEWABLE.length}
-            </p>
+            <div
+              className="absolute bottom-[max(1.25rem,env(safe-area-inset-bottom))] flex items-center gap-6"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-kasavu/20 text-kasavu/80 active:scale-95 sm:hidden"
+                onClick={() => go(-1)}
+                aria-label="Previous photograph"
+              >
+                <ChevronLeft strokeWidth={1.5} size={20} />
+              </button>
+              <p className="eyebrow text-[0.6rem] text-kasavu/65">
+                {(open ?? 0) + 1} / {VIEWABLE.length}
+              </p>
+              <button
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-kasavu/20 text-kasavu/80 active:scale-95 sm:hidden"
+                onClick={() => go(1)}
+                aria-label="Next photograph"
+              >
+                <ChevronRight strokeWidth={1.5} size={20} />
+              </button>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

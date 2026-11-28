@@ -20,11 +20,11 @@ export const AudioPlayer = memo(function AudioPlayer({ visible, playing, muted, 
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 16 }}
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.6 }}
-          className="fixed bottom-5 right-5 z-50 flex items-center gap-1 rounded-full border border-brass-soft/30 bg-teak/60 p-1 text-kasavu backdrop-blur-md md:bottom-8 md:right-8"
+          className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-50 flex items-center gap-1 rounded-full border border-brass-soft/30 bg-teak/75 p-1 text-kasavu shadow-lg backdrop-blur-md md:bottom-8 md:right-8"
         >
           <button
             onClick={onToggle}
-            className="flex h-10 items-center gap-2.5 rounded-full pl-3 pr-4 transition-colors hover:bg-kasavu/10"
+            className="flex h-11 items-center gap-2.5 rounded-full pl-3.5 pr-4 transition-colors hover:bg-kasavu/10 active:scale-95"
             aria-label={playing ? 'Pause music' : 'Play music'}
           >
             {playing ? <Pause size={14} strokeWidth={1.5} /> : <Play size={14} strokeWidth={1.5} />}
@@ -41,7 +41,7 @@ export const AudioPlayer = memo(function AudioPlayer({ visible, playing, muted, 
           </button>
           <button
             onClick={onMute}
-            className="flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-kasavu/10"
+            className="flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-kasavu/10 active:scale-95"
             aria-label={muted ? 'Unmute music' : 'Mute music'}
           >
             {muted ? <VolumeX size={15} strokeWidth={1.5} /> : <Volume2 size={15} strokeWidth={1.5} />}

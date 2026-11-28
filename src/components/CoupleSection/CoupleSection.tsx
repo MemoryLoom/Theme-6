@@ -60,14 +60,14 @@ export function CoupleSection() {
   });
 
   return (
-    <section ref={root} id="couple" className="relative overflow-hidden bg-ivory px-6 py-28 text-ink dk:px-[7vw] dk:py-40" aria-label="The couple">
-      <header className="mx-auto mb-20 max-w-2xl text-center dk:mb-28">
+    <section ref={root} id="couple" className="relative overflow-hidden bg-ivory px-5 py-20 text-ink sm:px-6 dk:px-[7vw] dk:py-40" aria-label="The couple">
+      <header className="mx-auto mb-14 max-w-2xl text-center dk:mb-28">
         <p data-head-sub className="eyebrow text-laterite">Chapter III · Two Families</p>
-        <SplitText as="h2" data-head text="The Bride|& The Groom" className="display mt-6 text-[clamp(2.8rem,6vw,5.8rem)]" />
-        <Divider className="mt-8 text-brass" />
+        <SplitText as="h2" data-head text="The Bride|& The Groom" className="display mt-5 text-[clamp(2.6rem,6vw,5.8rem)] dk:mt-6" />
+        <Divider className="mt-6 text-brass dk:mt-8" />
       </header>
 
-      <div className="relative grid gap-24 dk:grid-cols-12 dk:gap-0">
+      <div className="relative grid gap-16 dk:grid-cols-12 dk:gap-0">
         <div className="dk:col-span-5">
           <Portrait person={wedding.bride} align="left" />
         </div>

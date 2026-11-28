@@ -40,7 +40,7 @@ export function InvitationCard() {
 
       <div
         data-card
-        className="kasavu-border relative z-10 mx-auto max-w-3xl bg-kasavu px-6 py-20 text-center text-ink shadow-[0_40px_80px_-40px_rgba(42,29,21,.45)] sm:px-14 dk:py-24"
+        className="kasavu-border relative z-10 mx-auto max-w-3xl bg-kasavu px-5 py-16 text-center text-ink shadow-[0_40px_80px_-40px_rgba(42,29,21,.45)] sm:px-14 dk:py-24"
         style={{
           backgroundImage:
             'radial-gradient(circle at 50% 0%, rgba(201,160,90,.14), transparent 55%), radial-gradient(circle at 50% 100%, rgba(168,68,42,.06), transparent 50%)',

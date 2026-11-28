@@ -27,7 +27,7 @@ export function TempleIntro() {
       fadeUp('[data-a-sub]', { delay: 1.2 });
     });
 
-    const build = (zoom: number) => {
+    const build = (zoom: number, endDistance: string, scrub: number) => {
       gsap.set(bWords, { yPercent: 115 });
       gsap.set('[data-b-sub]', { autoAlpha: 0, y: 20 });
       const tl = gsap.timeline({
@@ -35,9 +35,9 @@ export function TempleIntro() {
         scrollTrigger: {
           trigger: el,
           start: 'top top',
-          end: '+=260%',
+          end: endDistance,
           pin: true,
-          scrub: 1,
+          scrub,
           anticipatePin: 1,
         },
       });
@@ -51,8 +51,8 @@ export function TempleIntro() {
         .to({}, { duration: 0.14 }); // hold
     };
 
-    mm.add(MEDIA.desktop, () => build(2.2));
-    mm.add(MEDIA.mobile, () => build(1.8));
+    mm.add(MEDIA.desktop, () => build(2.2, '+=240%', 0.9));
+    mm.add(MEDIA.mobile, () => build(1.65, '+=135%', 0.55));
     mm.add(MEDIA.reduced, () => {
       gsap.set('[data-gate-wrap], [data-b]', { autoAlpha: 0 });
     });

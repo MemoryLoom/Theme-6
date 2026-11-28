@@ -17,15 +17,15 @@ export function Announcement() {
     const lead = el.querySelectorAll('[data-lead] .split-word');
     const names = el.querySelectorAll('[data-names] .split-word');
 
-    const build = (arch: string, archOpen: string) => {
+    const build = (arch: string, archOpen: string, endDistance: string, scrub: number) => {
       gsap.set(lead, { yPercent: 115 });
       gsap.set(names, { yPercent: 115 });
-      gsap.set('[data-married]', { autoAlpha: 0, letterSpacing: '1.4em' });
+      gsap.set('[data-married]', { autoAlpha: 0, letterSpacing: '0.9em' });
       gsap.set('[data-date], [data-mal], [data-lamp]', { autoAlpha: 0, y: 16 });
 
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
-        scrollTrigger: { trigger: el, start: 'top top', end: '+=300%', pin: true, scrub: 1, anticipatePin: 1 },
+        scrollTrigger: { trigger: el, start: 'top top', end: endDistance, pin: true, scrub, anticipatePin: 1 },
       });
       tl.fromTo('[data-arch]', { clipPath: arch }, { clipPath: archOpen, duration: 0.4, ease: 'power2.inOut' }, 0.05)
         .fromTo('[data-arch] img', { scale: 1.35 }, { scale: 1.02, duration: 0.5, ease: 'power2.out' }, 0.05)
@@ -35,16 +35,16 @@ export function Announcement() {
         .to(lead, { yPercent: 0, stagger: 0.012, duration: 0.12, ease: 'power3.out' }, 0.42)
         .to('[data-mal]', { autoAlpha: 1, y: 0, duration: 0.08 }, 0.5)
         .to(names, { yPercent: 0, stagger: 0.03, duration: 0.14, ease: 'power3.out' }, 0.55)
-        .to('[data-married]', { autoAlpha: 1, letterSpacing: '0.55em', duration: 0.18, ease: 'power2.out' }, 0.68)
+        .to('[data-married]', { autoAlpha: 1, letterSpacing: '0.4em', duration: 0.18, ease: 'power2.out' }, 0.68)
         .to('[data-date]', { autoAlpha: 1, y: 0, duration: 0.08 }, 0.8)
         .to({}, { duration: 0.15 });
     };
 
     mm.add(MEDIA.desktop, () =>
-      build('inset(20% 37% 14% 37% round 400px 400px 0px 0px)', 'inset(0% 0% 0% 0% round 0px 0px 0px 0px)'),
+      build('inset(20% 37% 14% 37% round 400px 400px 0px 0px)', 'inset(0% 0% 0% 0% round 0px 0px 0px 0px)', '+=260%', 0.9),
     );
     mm.add(MEDIA.mobile, () =>
-      build('inset(22% 16% 16% 16% round 300px 300px 0px 0px)', 'inset(0% 0% 0% 0% round 0px 0px 0px 0px)'),
+      build('inset(20% 12% 14% 12% round 280px 280px 0px 0px)', 'inset(0% 0% 0% 0% round 0px 0px 0px 0px)', '+=145%', 0.55),
     );
     mm.add(MEDIA.reduced, () => gsap.set('[data-chapter]', { autoAlpha: 0 }));
   });

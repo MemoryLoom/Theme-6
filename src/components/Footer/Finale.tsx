@@ -15,14 +15,14 @@ export function Finale() {
 
   useGsapScene(root, (mm, el) => {
     const words = el.querySelectorAll('[data-final] .split-word');
-    const build = () => {
+    const build = (endDistance: string, scrub: number) => {
       gsap.set(words, { yPercent: 115 });
       gsap.set('[data-names], [data-date]', { autoAlpha: 0, y: 20 });
       gsap.set('[data-gratitude]', { autoAlpha: 0 });
       gsap
         .timeline({
           defaults: { ease: 'none' },
-          scrollTrigger: { trigger: el.querySelector('[data-stage]'), start: 'top top', end: '+=220%', pin: true, scrub: 1, anticipatePin: 1 },
+          scrollTrigger: { trigger: el.querySelector('[data-stage]'), start: 'top top', end: endDistance, pin: true, scrub, anticipatePin: 1 },
         })
         .fromTo('[data-stage] img', { scale: 1.3 }, { scale: 1, duration: 0.6, ease: 'power1.out' }, 0)
         .to(words, { yPercent: 0, stagger: 0.015, duration: 0.15, ease: 'power3.out' }, 0.08)
@@ -33,8 +33,8 @@ export function Finale() {
         .to('[data-gratitude]', { autoAlpha: 1, duration: 0.15 }, 0.72)
         .to({}, { duration: 0.12 });
     };
-    mm.add(MEDIA.desktop, build);
-    mm.add(MEDIA.mobile, build);
+    mm.add(MEDIA.desktop, () => build('+=200%', 0.9));
+    mm.add(MEDIA.mobile, () => build('+=120%', 0.55));
     mm.add(MEDIA.reduced, () => gsap.set('[data-gratitude]', { autoAlpha: 0 }));
   });
 
@@ -68,8 +68,11 @@ export function Finale() {
         </div>
       </div>
 
-      <div className="flex flex-col items-center gap-6 bg-black px-6 pb-24 pt-10 text-center text-kasavu/40 md:pb-12">
-        <button onClick={() => lenis?.scrollTo(0, { duration: 3 })} className="eyebrow flex items-center gap-2 text-[0.6rem] text-kasavu/60 hover:text-brass-soft">
+      <div className="flex flex-col items-center gap-6 bg-black px-6 pb-[max(6rem,calc(env(safe-area-inset-bottom)+4.5rem))] pt-10 text-center text-kasavu/40 md:pb-12">
+        <button
+          onClick={() => lenis?.scrollTo(0, { duration: window.innerWidth < 900 ? 1.4 : 2.2 })}
+          className="eyebrow flex min-h-[44px] items-center gap-2 px-4 text-[0.6rem] text-kasavu/65 hover:text-brass-soft active:opacity-75"
+        >
           <ArrowUp size={13} strokeWidth={1.25} /> Back to the beginning
         </button>
         <p className="text-[0.7rem] tracking-wide">{wedding.credits}</p>

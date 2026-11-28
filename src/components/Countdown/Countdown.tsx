@@ -28,13 +28,15 @@ export const Countdown = memo(function Countdown({ dateISO }: { dateISO: string 
   }
 
   return (
-    <div className="grid grid-cols-4 gap-3 sm:gap-8" role="timer" aria-live="off">
+    <div className="grid grid-cols-4 gap-1.5 sm:gap-8" role="timer" aria-live="off">
       {state.units.map((u, i) => (
-        <div key={u.label} className={`text-center ${i > 0 ? 'border-l border-kasavu/15' : ''}`}>
-          <span className="display block text-[clamp(2.6rem,7vw,6rem)] tabular-nums text-ivory">
+        <div key={u.label} className={`px-1 text-center ${i > 0 ? 'border-l border-kasavu/15' : ''}`}>
+          <span className="display block text-[clamp(2rem,8.5vw,5.8rem)] tabular-nums text-ivory">
             {String(u.value).padStart(2, '0')}
           </span>
-          <span className="eyebrow mt-2 block text-[0.58rem] text-brass-soft/80 sm:text-[0.65rem]">{u.label}</span>
+          <span className="eyebrow mt-2 block text-[0.54rem] tracking-[0.18em] text-brass-soft/80 sm:text-[0.65rem] sm:tracking-[0.38em]">
+            {u.label}
+          </span>
         </div>
       ))}
     </div>

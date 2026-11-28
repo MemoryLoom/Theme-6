@@ -85,7 +85,7 @@ export function RSVP() {
     <section
       ref={root}
       id="rsvp"
-      className="relative overflow-hidden bg-sindoor px-4 py-28 dk:py-40"
+      className="relative overflow-hidden bg-sindoor px-4 py-20 dk:py-40"
       aria-label="RSVP"
     >
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -111,7 +111,7 @@ export function RSVP() {
         <p className="mt-5 font-display text-lg italic text-kasavu/75">{wedding.rsvp.deadline}</p>
       </header>
 
-      <div className="kasavu-border relative z-10 mx-auto mt-14 max-w-xl bg-kasavu px-6 py-16 text-ink shadow-[0_40px_80px_-30px_rgba(20,12,8,.55)] sm:px-12">
+      <div className="kasavu-border relative z-10 mx-auto mt-10 max-w-xl bg-kasavu px-5 py-14 text-ink shadow-[0_40px_80px_-30px_rgba(20,12,8,.55)] sm:mt-14 sm:px-12 sm:py-16">
         <AnimatePresence mode="wait">
           {status !== 'done' ? (
             <motion.form
@@ -150,7 +150,7 @@ export function RSVP() {
                 <button
                   type="submit"
                   disabled={status === 'sending'}
-                  className="flex flex-1 items-center justify-center gap-2 bg-ink px-6 py-4 text-[0.72rem] uppercase tracking-[0.3em] text-kasavu transition-colors hover:bg-laterite disabled:opacity-60"
+                  className="flex min-h-[50px] flex-1 items-center justify-center gap-2 bg-ink px-6 py-4 text-[0.72rem] uppercase tracking-[0.26em] text-kasavu transition-all hover:bg-laterite active:scale-[0.98] disabled:opacity-60 sm:tracking-[0.3em]"
                 >
                   {status === 'sending' && answer === 'yes' ? <Loader2 size={14} className="animate-spin" /> : <Check size={14} strokeWidth={1.5} />}
                   Confirm Attendance
@@ -159,7 +159,7 @@ export function RSVP() {
                   type="button"
                   disabled={status === 'sending'}
                   onClick={() => send('no')}
-                  className="flex flex-1 items-center justify-center gap-2 border border-ink/25 px-6 py-4 text-[0.72rem] uppercase tracking-[0.3em] text-ink/80 transition-colors hover:border-ink hover:text-ink disabled:opacity-60"
+                  className="flex min-h-[50px] flex-1 items-center justify-center gap-2 border border-ink/25 px-6 py-4 text-[0.72rem] uppercase tracking-[0.26em] text-ink/80 transition-all hover:border-ink hover:text-ink active:scale-[0.98] disabled:opacity-60 sm:tracking-[0.3em]"
                 >
                   {status === 'sending' && answer === 'no' && <Loader2 size={14} className="animate-spin" />}
                   Unable to Attend
