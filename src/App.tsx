@@ -7,7 +7,6 @@ import { TempleIntro } from './components/CinematicSection/TempleIntro';
 import { CoupleSection } from './components/CoupleSection/CoupleSection';
 import { Finale } from './components/Footer/Finale';
 import { Gallery } from './components/Gallery/Gallery';
-import { RitualStory } from './components/ImageReveal/RitualStory';
 import { IntroScreen } from './components/IntroScreen/IntroScreen';
 import { InvitationCard } from './components/InvitationCard/InvitationCard';
 import { RSVP } from './components/RSVP/RSVP';
@@ -92,7 +91,6 @@ export default function App() {
       {!introGone && <IntroScreen onEnter={handleEnter} onExited={handleExited} />}
       <main>
         <TempleIntro />
-        <RitualStory />
         <Announcement />
         <CoupleSection />
         <InvitationCard />
