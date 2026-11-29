@@ -33,7 +33,7 @@ export const wedding = {
       'A classical dancer at heart and an architect by profession, Meera finds poetry in temple corridors and the quiet light of brass lamps.',
     parents: 'D/o Smt. Lakshmi & Sri. Gopinathan Nair',
     family: 'Thekkedath House, Thrissur',
-    photo: null,
+    photo: photo('bride-portrait'),
   } as Person,
   groom: {
     name: 'Arjun',
@@ -43,7 +43,7 @@ export const wedding = {
       'An engineer who still wakes for the early darshan whenever he is home. Arjun believes the best journeys begin at Guruvayur.',
     parents: 'S/o Smt. Radha & Sri. Unnikrishnan Menon',
     family: 'Kizhakkemadom, Palakkad',
-    photo: null,
+    photo: photo('groom-portrait'),
   } as Person,
 
   /** ISO date-time with timezone — drives the countdown. */
@@ -108,14 +108,11 @@ export const wedding = {
 
   gallery: [
     { img: photo('mandapam'), label: 'The Kalyana Mandapam', kind: 'Decor' },
-    { img: null, label: 'Couple portrait', kind: 'Couple' },
     { img: photo('gopuram-gate'), label: 'East Nada gopuram', kind: 'Temple' },
     { img: photo('facade-detail'), label: 'Temple facade', kind: 'Temple' },
-    { img: null, label: 'Bride portrait', kind: 'Bride' },
     { img: photo('courtyard-rain'), label: 'Courtyard in the rain', kind: 'Temple' },
-    { img: null, label: 'Groom portrait', kind: 'Groom' },
     { img: photo('deepastambham'), label: 'Deepastambham', kind: 'Temple' },
-    { img: null, label: 'Family photograph', kind: 'Family' },
+    { img: photo('temple-approach'), label: 'Nilavilakku & Sreekovil', kind: 'Sacred' },
   ] as { img: Photo | null; label: string; kind: string }[],
 
   credits: 'Temple facade photograph © Vyshnav CVR Photography',
