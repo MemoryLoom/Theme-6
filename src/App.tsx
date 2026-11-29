@@ -10,7 +10,6 @@ import { Gallery } from './components/Gallery/Gallery';
 import { RitualStory } from './components/ImageReveal/RitualStory';
 import { IntroScreen } from './components/IntroScreen/IntroScreen';
 import { InvitationCard } from './components/InvitationCard/InvitationCard';
-import { Navigation } from './components/Navigation/Navigation';
 import { RSVP } from './components/RSVP/RSVP';
 import { WeddingDetails } from './components/WeddingDetails/WeddingDetails';
 import { wedding } from './config/weddingData';
@@ -91,7 +90,6 @@ export default function App() {
   return (
     <div className="grain">
       {!introGone && <IntroScreen onEnter={handleEnter} onExited={handleExited} />}
-      <Navigation visible={entered} />
       <main>
         <TempleIntro />
         <RitualStory />
