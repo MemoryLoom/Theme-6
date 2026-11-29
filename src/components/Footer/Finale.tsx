@@ -51,6 +51,20 @@ export function Finale() {
           <p data-date className="eyebrow mt-5 text-kasavu/80">{wedding.dateDisplay}</p>
         </div>
       </div>
+
+      <div className="flex flex-col items-center bg-black px-6 pb-[max(5rem,calc(env(safe-area-inset-bottom)+4rem))] pt-8 text-center text-kasavu/65 md:pb-10">
+        <p className="text-[0.78rem] tracking-wide">
+          Need an invitation website like this? DM{' '}
+          <a
+            href={wedding.creditsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-brass-soft underline decoration-brass/40 underline-offset-4 transition-colors hover:text-ivory"
+          >
+            @memory_loom.in
+          </a>
+        </p>
+      </div>
     </footer>
   );
 }

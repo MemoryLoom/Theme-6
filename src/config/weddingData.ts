@@ -115,7 +115,8 @@ export const wedding = {
     { img: photo('temple-approach'), label: 'Nilavilakku & Sreekovil', kind: 'Sacred' },
   ] as { img: Photo | null; label: string; kind: string }[],
 
-  credits: 'Temple facade photograph © Vyshnav CVR Photography',
+  credits: 'Need an invitation website like this? DM @memory_loom.in',
+  creditsUrl: 'https://www.instagram.com/memory_loom.in/',
 };
 
 export type Wedding = typeof wedding;
