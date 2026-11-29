@@ -24,10 +24,13 @@ export const AudioPlayer = memo(function AudioPlayer({ visible, playing, muted, 
         >
           <button
             onClick={onToggle}
-            className="flex h-11 items-center gap-2.5 rounded-full pl-3.5 pr-4 transition-colors hover:bg-kasavu/10 active:scale-95"
+            className="flex h-11 items-center gap-2.5 rounded-full pl-3.5 pr-3.5 transition-colors hover:bg-kasavu/10 active:scale-95"
             aria-label={playing ? 'Pause music' : 'Play music'}
           >
             {playing ? <Pause size={14} strokeWidth={1.5} /> : <Play size={14} strokeWidth={1.5} />}
+            <span className="eyebrow text-[0.54rem] tracking-[0.22em] text-kasavu/85">
+              {playing ? 'Sound' : 'Play'}
+            </span>
             <span className="flex h-3 items-end gap-[3px]" aria-hidden="true">
               {[0, 1, 2, 3].map((i) => (
                 <motion.span

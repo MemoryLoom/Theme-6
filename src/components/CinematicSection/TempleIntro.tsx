@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react';
 import { useRef } from 'react';
 import { EASE, MEDIA, fadeUp, gsap, revealWords } from '../../animations/gsapAnimations';
 import { wedding } from '../../config/weddingData';
@@ -20,14 +21,15 @@ export function TempleIntro() {
 
     // Arrival reveal once the guest steps in from the intro.
     gsap.set(titleWords, { yPercent: 115 });
-    gsap.set('[data-a-sub]', { autoAlpha: 0 });
+    gsap.set('[data-a-sub], [data-scroll-cue]', { autoAlpha: 0 });
     const off = onEntered(() => {
-      gsap.fromTo('[data-gate]', { scale: 1.12 }, { scale: 1, duration: 2.8, ease: EASE.silk });
-      revealWords(titleWords, { delay: 0.5, duration: 1.8 });
-      fadeUp('[data-a-sub]', { delay: 1.2 });
+      gsap.fromTo('[data-gate]', { scale: 1.12 }, { scale: 1, duration: 2.6, ease: EASE.silk });
+      revealWords(titleWords, { delay: 0.45, duration: 1.6 });
+      fadeUp('[data-a-sub]', { delay: 1.05 });
+      fadeUp('[data-scroll-cue]', { delay: 1.45 });
     });
 
-    const build = (zoom: number, endDistance: string, scrub: number) => {
+    const build = (zoom: number, endDistance: string, scrub: number, useBlur: boolean) => {
       gsap.set(bWords, { yPercent: 115 });
       gsap.set('[data-b-sub]', { autoAlpha: 0, y: 20 });
       const tl = gsap.timeline({
@@ -41,18 +43,24 @@ export function TempleIntro() {
           anticipatePin: 1,
         },
       });
-      tl.to('[data-a]', { yPercent: -40, autoAlpha: 0, duration: 0.25 }, 0)
-        .to('[data-a-sub]', { autoAlpha: 0, duration: 0.15 }, 0)
-        .to('[data-gate]', { scale: zoom, duration: 0.6, ease: 'power1.in' }, 0)
-        .to('[data-gate-wrap]', { autoAlpha: 0, filter: 'blur(6px)', duration: 0.22, ease: EASE.soft }, 0.42)
-        .fromTo('[data-approach]', { scale: 1.35 }, { scale: 1.04, duration: 0.6, ease: 'power2.out' }, 0.42)
-        .to(bWords, { yPercent: 0, stagger: 0.02, duration: 0.18, ease: 'power3.out' }, 0.62)
-        .to('[data-b-sub]', { autoAlpha: 1, y: 0, duration: 0.14 }, 0.74)
+      tl.to('[data-a]', { yPercent: -35, autoAlpha: 0, duration: 0.24 }, 0)
+        .to('[data-a-sub], [data-scroll-cue]', { autoAlpha: 0, duration: 0.14 }, 0)
+        .to('[data-gate]', { scale: zoom, duration: 0.58, ease: 'power1.in' }, 0)
+        .to(
+          '[data-gate-wrap]',
+          useBlur
+            ? { autoAlpha: 0, filter: 'blur(6px)', duration: 0.22, ease: EASE.soft }
+            : { autoAlpha: 0, duration: 0.24, ease: EASE.soft },
+          0.4,
+        )
+        .fromTo('[data-approach]', { scale: 1.28 }, { scale: 1.02, duration: 0.58, ease: 'power2.out' }, 0.4)
+        .to(bWords, { yPercent: 0, stagger: 0.02, duration: 0.18, ease: 'power3.out' }, 0.6)
+        .to('[data-b-sub]', { autoAlpha: 1, y: 0, duration: 0.14 }, 0.72)
         .to({}, { duration: 0.14 }); // hold
     };
 
-    mm.add(MEDIA.desktop, () => build(2.2, '+=240%', 0.9));
-    mm.add(MEDIA.mobile, () => build(1.65, '+=135%', 0.55));
+    mm.add(MEDIA.desktop, () => build(2.2, '+=220%', 0.85, true));
+    mm.add(MEDIA.mobile, () => build(1.55, '+=115%', 0.35, false));
     mm.add(MEDIA.reduced, () => {
       gsap.set('[data-gate-wrap], [data-b]', { autoAlpha: 0 });
     });
@@ -64,35 +72,45 @@ export function TempleIntro() {
       <Picture
         photo={wedding.photos.approach}
         data-approach=""
-        alt="Devotees beneath the great pandal, looking toward the sreekovil of Guruvayur temple"
-        position="50% 62%"
+        alt="Sacred Nilavilakku and Guruvayurappan mural at Guruvayur temple"
+        position="50% 50%"
         priority
         className="photo-cover absolute inset-0 will-change-transform"
-        style={{ filter: 'saturate(0.95) sepia(0.08)' }}
+        style={{ filter: 'saturate(0.98) sepia(0.05)' }}
       />
-      <div data-gate-wrap className="absolute inset-0 will-change-[opacity,filter]">
+      <div data-gate-wrap className="absolute inset-0 will-change-[opacity]">
         <Picture
           photo={wedding.photos.gate}
           data-gate=""
-          alt="The red-tiled gopuram of the East Nada entrance, Guruvayur"
-          position="50% 34%"
+          alt="The illuminated East Nada entrance of Guruvayur Sri Krishna Temple"
+          position="50% 42%"
           priority
           className="photo-cover absolute inset-0 origin-[50%_46%] will-change-transform"
         />
       </div>
       <div className="vignette pointer-events-none absolute inset-0" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-teak/90 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-teak via-teak/65 to-transparent" />
 
       {/* Title A */}
-      <div data-a className="absolute inset-x-0 bottom-[12svh] px-6 text-center">
-        <p data-a-sub className="eyebrow mb-5 text-brass-soft">Chapter I · Guruvayur</p>
-        <SplitText as="h2" text="A Sacred Place,|A Beautiful Beginning" className="display text-[clamp(2.6rem,7vw,6.5rem)] text-ivory photo-text" />
+      <div data-a className="absolute inset-x-0 bottom-[13svh] px-5 text-center sm:px-6">
+        <p data-a-sub className="eyebrow mb-4 text-[0.62rem] text-brass-soft sm:mb-5 sm:text-[0.7rem]">Chapter I · Guruvayur</p>
+        <SplitText as="h2" text="A Sacred Place,|A Beautiful Beginning" className="display text-[clamp(2.35rem,7.8vw,6.5rem)] text-ivory photo-text" />
+      </div>
+
+      {/* Tactile mobile scroll cue */}
+      <div
+        data-scroll-cue
+        className="pointer-events-none absolute inset-x-0 bottom-[max(1.25rem,env(safe-area-inset-bottom))] flex flex-col items-center gap-1 text-brass-soft/80"
+        aria-hidden="true"
+      >
+        <span className="eyebrow text-[0.52rem] tracking-[0.34em]">Scroll to enter</span>
+        <ChevronDown size={15} strokeWidth={1.5} className="animate-bounce" />
       </div>
 
       {/* Title B */}
-      <div data-b className="absolute inset-x-0 bottom-[12svh] px-6 text-center">
-        <SplitText as="h3" text="Through the East Nada,|where every journey begins" className="display text-[clamp(2.2rem,5.6vw,5.2rem)] italic text-ivory photo-text" />
-        <p data-b-sub className="mx-auto mt-6 max-w-md text-[0.95rem] leading-relaxed font-light text-kasavu/80">
+      <div data-b className="pointer-events-none absolute inset-x-0 bottom-[11svh] px-5 text-center sm:bottom-[12svh] sm:px-6">
+        <SplitText as="h3" text="Through the East Nada,|where every journey begins" className="display text-[clamp(2.05rem,6.2vw,5.2rem)] italic text-ivory photo-text" />
+        <p data-b-sub className="mx-auto mt-4 max-w-md text-[0.92rem] font-light leading-relaxed text-kasavu/85 sm:mt-6 sm:text-[0.95rem]">
           For generations, Kerala families have tied the thali before Guruvayurappan. Ours begins here too.
         </p>
       </div>

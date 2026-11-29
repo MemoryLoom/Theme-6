@@ -54,26 +54,34 @@ export function Gallery() {
         <SplitText as="h2" data-head text="A gallery of|light & memory" className="display mt-5 text-[clamp(2.4rem,6vw,5.4rem)] dk:mt-6" />
       </header>
 
-      <div className="columns-2 gap-3 dk:columns-3 dk:gap-6">
+      <div className="columns-2 gap-3 sm:gap-4 dk:columns-3 dk:gap-6">
         {ITEMS.map((item, i) => {
           const viewIndex = VIEWABLE.indexOf(i);
           return (
-            <figure key={i} data-tile className="group relative mb-3 break-inside-avoid overflow-hidden dk:mb-6">
+            <figure
+              key={i}
+              data-tile
+              className="group relative mb-3.5 break-inside-avoid overflow-hidden rounded-xl border border-brass/25 bg-kasavu/55 p-1.5 shadow-[0_14px_32px_-18px_rgba(42,29,21,0.28)] dk:mb-6 dk:rounded-none dk:border-0 dk:bg-transparent dk:p-0 dk:shadow-none"
+            >
               {item.img ? (
-                <button className="block w-full cursor-zoom-in overflow-hidden" onClick={() => setOpen(viewIndex)} aria-label={`Open ${item.label}`}>
+                <button
+                  className="relative block w-full cursor-zoom-in overflow-hidden rounded-lg dk:rounded-none"
+                  onClick={() => setOpen(viewIndex)}
+                  aria-label={`Open ${item.label}`}
+                >
                   <Picture
                     photo={item.img}
                     alt={item.label}
-                    sizes="(min-width: 900px) 30vw, 50vw"
-                    className="w-full transition-transform duration-[1400ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.06]"
+                    sizes="(min-width: 900px) 30vw, 48vw"
+                    className="w-full transition-transform duration-[1200ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.06] group-active:scale-[1.03]"
                   />
                 </button>
               ) : (
                 <PhotoPlaceholder label={item.label} className="aspect-[3/4] w-full" />
               )}
-              <figcaption className="pointer-events-none flex items-baseline justify-between pt-3 pb-1 text-[0.75rem] text-ink/60">
-                <span className="font-display text-base italic text-ink/80">{item.label}</span>
-                <span className="eyebrow text-[0.55rem]">{item.kind}</span>
+              <figcaption className="pointer-events-none flex flex-col gap-0.5 px-1 pt-2.5 pb-1 text-[0.75rem] text-ink/60 sm:flex-row sm:items-baseline sm:justify-between dk:px-0 dk:pt-3">
+                <span className="font-display text-[0.95rem] leading-tight italic text-ink/85 sm:text-base">{item.label}</span>
+                <span className="eyebrow text-[0.5rem] text-laterite/80 sm:text-[0.55rem] sm:text-ink/60">{item.kind}</span>
               </figcaption>
             </figure>
           );

@@ -41,15 +41,31 @@ export function RitualStory() {
     });
 
     mm.add(`${MEDIA.mobile}, ${MEDIA.reduced}`, () => {
-      steps.forEach((step) => revealOnScroll(step, step.querySelectorAll('[data-m]'), 'fade', 'top 80%'));
+      steps.forEach((step) => {
+        const frame = step.querySelector('[data-m-img]');
+        if (frame) {
+          gsap.fromTo(
+            frame,
+            { clipPath: 'inset(14% 4% 14% 4% round 16px)', scale: 1.05 },
+            {
+              clipPath: 'inset(0% 0% 0% 0% round 16px)',
+              scale: 1,
+              duration: 1.2,
+              ease: 'expo.out',
+              scrollTrigger: { trigger: step, start: 'top 85%', once: true },
+            },
+          );
+        }
+        revealOnScroll(step, step.querySelectorAll('[data-m]'), 'fade', 'top 82%');
+      });
     });
   });
 
   return (
     <section ref={root} className="relative bg-teak-2 text-kasavu" aria-label="Wedding rituals at Guruvayur">
-      <div data-intro className="mx-auto max-w-3xl px-6 pb-10 pt-28 text-center dk:pb-0 dk:pt-36">
+      <div data-intro className="mx-auto max-w-3xl px-5 pb-8 pt-20 text-center sm:px-6 dk:pb-0 dk:pt-36">
         <p className="eyebrow text-brass">The Rituals</p>
-        <p className="display mt-5 text-[clamp(2rem,4.2vw,3.8rem)] text-ivory">A few sacred minutes before the nada</p>
+        <p className="display mt-4 text-[clamp(2.1rem,5.2vw,3.8rem)] text-ivory sm:mt-5">A few sacred minutes before the nada</p>
       </div>
 
       <div className="dk:grid dk:grid-cols-2">
@@ -64,16 +80,24 @@ export function RitualStory() {
           </div>
         </div>
 
-        <div className="px-6 pb-24 dk:px-[5vw] dk:pb-[30svh]">
+        <div className="space-y-8 px-4 pb-20 sm:px-6 dk:space-y-0 dk:px-[5vw] dk:pb-[30svh]">
           {RITUALS.map((r, i) => (
-            <article key={r.name} data-step className="flex flex-col justify-center py-14 dk:min-h-[80svh] dk:py-0">
-              <div data-m className="mb-8 aspect-[4/5] overflow-hidden dk:hidden">
-                <Picture photo={r.img} alt={r.name} sizes="100vw" className="photo-cover" />
+            <article
+              key={r.name}
+              data-step
+              className="flex flex-col justify-center rounded-2xl border border-brass/20 bg-teak/55 p-4 shadow-[0_24px_48px_-24px_rgba(0,0,0,0.65)] sm:p-6 dk:min-h-[80svh] dk:rounded-none dk:border-0 dk:bg-transparent dk:p-0 dk:shadow-none"
+            >
+              <div data-m-img className="relative mb-6 aspect-[16/11] overflow-hidden rounded-xl border border-brass/25 dk:hidden">
+                <Picture photo={r.img} alt={r.name} sizes="92vw" className="photo-cover" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-teak/70 via-transparent to-transparent" />
+                <span className="eyebrow absolute bottom-3 left-3.5 rounded-full border border-brass/35 bg-teak/75 px-3 py-1 text-[0.56rem] text-brass-soft backdrop-blur-sm">
+                  0{i + 1} / 0{RITUALS.length}
+                </span>
               </div>
-              <span data-m className="eyebrow text-brass/80">0{i + 1} / 0{RITUALS.length}</span>
-              <p data-m lang="ml" className="mt-6 font-mal text-xl text-brass-soft/90">{r.mal}</p>
-              <h3 data-m className="display mt-2 text-[clamp(2.6rem,5vw,4.8rem)] text-ivory">{r.name}</h3>
-              <p data-m className="mt-6 max-w-md text-[1rem] font-light leading-relaxed text-kasavu/70">{r.text}</p>
+              <span data-m className="eyebrow hidden text-brass/80 dk:inline">0{i + 1} / 0{RITUALS.length}</span>
+              <p data-m lang="ml" className="font-mal text-lg text-brass-soft/90 dk:mt-6 dk:text-xl">{r.mal}</p>
+              <h3 data-m className="display mt-1.5 text-[clamp(2.25rem,5.5vw,4.8rem)] text-ivory dk:mt-2">{r.name}</h3>
+              <p data-m className="mt-3.5 max-w-md text-[0.95rem] font-light leading-relaxed text-kasavu/75 dk:mt-6 dk:text-[1rem]">{r.text}</p>
             </article>
           ))}
         </div>

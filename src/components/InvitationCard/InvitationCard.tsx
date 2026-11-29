@@ -15,9 +15,9 @@ export function InvitationCard() {
     });
     const card = el.querySelector('[data-card]')!;
     gsap
-      .timeline({ scrollTrigger: { trigger: card, start: 'top 75%', once: true } })
-      .fromTo(card, { clipPath: 'inset(50% 0% 50% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.6, ease: 'expo.inOut' })
-      .fromTo(card.querySelectorAll('[data-i]'), { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 1, stagger: 0.09, ease: 'expo.out' }, 0.9);
+      .timeline({ scrollTrigger: { trigger: card, start: 'top 86%', once: true } })
+      .fromTo(card, { clipPath: 'inset(18% 0% 18% 0%)', autoAlpha: 0 }, { clipPath: 'inset(0% 0% 0% 0%)', autoAlpha: 1, duration: 1.25, ease: 'expo.out' })
+      .fromTo(card.querySelectorAll('[data-i]'), { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.07, ease: 'expo.out' }, 0.35);
   });
 
   const b = wedding.bride;

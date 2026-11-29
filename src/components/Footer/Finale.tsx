@@ -25,8 +25,8 @@ export function Finale() {
         .to('[data-date]', { autoAlpha: 1, y: 0, duration: 0.14 }, 0.34)
         .to({}, { duration: 0.2 });
     };
-    mm.add(MEDIA.desktop, () => build('+=110%', 0.9));
-    mm.add(MEDIA.mobile, () => build('+=75%', 0.55));
+    mm.add(MEDIA.desktop, () => build('+=110%', 0.85));
+    mm.add(MEDIA.mobile, () => build('+=65%', 0.35));
   });
 
   return (

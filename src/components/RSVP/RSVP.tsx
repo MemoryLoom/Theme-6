@@ -128,16 +128,30 @@ export function RSVP() {
                 <input className="field" value={name} onChange={(e) => setName(e.target.value)} placeholder="Your full name" autoComplete="name" required />
               </label>
 
-              <label className="block">
-                <span className="eyebrow text-[0.6rem] text-laterite">Number of guests</span>
-                <select className="field cursor-pointer appearance-none" value={guests} onChange={(e) => setGuests(Number(e.target.value))}>
-                  {Array.from({ length: wedding.rsvp.maxGuests }, (_, i) => i + 1).map((n) => (
-                    <option key={n} value={n}>
-                      {n} {n === 1 ? 'guest' : 'guests'}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              <div>
+                <span className="eyebrow block text-[0.6rem] text-laterite">Number of guests</span>
+                <div className="mt-3 grid grid-cols-6 gap-2" role="radiogroup" aria-label="Number of guests">
+                  {Array.from({ length: wedding.rsvp.maxGuests }, (_, i) => i + 1).map((n) => {
+                    const active = guests === n;
+                    return (
+                      <button
+                        key={n}
+                        type="button"
+                        role="radio"
+                        aria-checked={active}
+                        onClick={() => setGuests(n)}
+                        className={`flex min-h-[44px] items-center justify-center border text-sm font-medium transition-all active:scale-95 ${
+                          active
+                            ? 'border-ink bg-ink text-kasavu shadow-sm'
+                            : 'border-ink/25 bg-transparent text-ink/80 hover:border-ink/60'
+                        }`}
+                      >
+                        {n}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
 
               <label className="block">
                 <span className="eyebrow text-[0.6rem] text-laterite">Message for the couple (optional)</span>
